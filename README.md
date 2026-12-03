@@ -180,6 +180,7 @@ The step fails when anything is flagged and sets the `findings` output to the nu
 - `.envrc` files, which [direnv](https://direnv.net/) runs as a shell script when you enter the folder after `direnv allow` (also common in legitimate projects)
 - `yarnPath` in `.yarnrc.yml`, which configures Yarn to run a project-supplied binary instead of the installed one (also common in legitimate projects)
 - `yarn-path` in Yarn 1 `.yarnrc`, which delegates to a project-supplied Yarn binary unless set to unquoted `false`
+- a `packageManager` field in `package.json` that points at a URL or a `file:` path, which makes [Corepack](https://nodejs.org/api/corepack.html) fetch and run that package manager
 
 ## Before any git command
 

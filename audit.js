@@ -113,6 +113,10 @@ function checkPackage(file) {
     flag(file, "trustedDependencies lets these packages run install scripts under Bun: " + pkg.trustedDependencies.slice(0, 10).join(", "));
   }
 
+  if (typeof pkg.packageManager === "string" && /https?:\/\/|file:/i.test(pkg.packageManager)) {
+    flag(file, "packageManager makes Corepack fetch and run this package manager: " + pkg.packageManager.replace(/\/\/[^@\/]*@/, "//"));
+  }
+
   const checkSpec = (name, spec) => {
     if (typeof spec !== "string") return;
     for (const [re, why] of NON_REGISTRY_DEP) {

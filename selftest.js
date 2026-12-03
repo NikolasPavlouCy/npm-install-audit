@@ -98,6 +98,14 @@ write(
   })
 );
 
+
+// Corepack packageManager that points at a URL or a local file
+write("corepack-url/package.json", JSON.stringify({ name: "corepack-url", packageManager: "yarn@https://example.com/yarn.tgz" }));
+write("corepack-file/package.json", JSON.stringify({ name: "corepack-file", packageManager: "yarn@file:./yarn.tgz" }));
+write("corepack-ok/package.json", JSON.stringify({ name: "corepack-ok", packageManager: "yarn@4.5.0" }));
+write("corepack-hash/package.json", JSON.stringify({ name: "corepack-hash", packageManager: "pnpm@9.12.0+sha512.0123456789abcdef" }));
+
+
 // Override fixtures (#42): npm overrides, Yarn resolutions and pnpm.overrides
 // can redirect a package to a non-registry source, including nested keys.
 write(
@@ -246,6 +254,16 @@ check("flags bare user/repo dep", /bare user\/repo GitHub dependency/.test(gitDe
 check("flags link: dep", /local link: dependency/.test(gitDep.stdout));
 check("flags non-tarball URL dep", /"risky-url".*URL dependency/.test(gitDep.stdout));
 check("does not flag ~range or dist-tag", !/"scoped-safe"|"tag-safe"/.test(gitDep.stdout));
+
+
+// Corepack packageManager
+const cpUrl = run(path.join(tmp, "corepack-url"));
+check("flags a packageManager URL (Corepack)", cpUrl.status === 1 && /packageManager makes Corepack fetch and run/.test(cpUrl.stdout));
+const cpJson = JSON.parse(run(path.join(tmp, "corepack-url"), ["--json"]).stdout);
+check("--json reports the packageManager URL", cpJson.length === 1 && cpJson[0].file === "package.json" && cpJson[0].rule.includes("packageManager"));
+check("flags a file: packageManager", run(path.join(tmp, "corepack-file")).status === 1);
+check("ignores an ordinary packageManager version", run(path.join(tmp, "corepack-ok")).status === 0);
+check("ignores a packageManager version with a hash suffix", run(path.join(tmp, "corepack-hash")).status === 0);
 
 // #42: non-registry specs in overrides, resolutions and pnpm.overrides
 const overrideDep = run(path.join(tmp, "override-dep"));
