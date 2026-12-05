@@ -258,7 +258,7 @@ check("does not flag ~range or dist-tag", !/"scoped-safe"|"tag-safe"/.test(gitDe
 
 // Corepack packageManager
 const cpUrl = run(path.join(tmp, "corepack-url"));
-check("flags a packageManager URL (Corepack)", cpUrl.status === 1 && /packageManager makes Corepack fetch and run/.test(cpUrl.stdout));
+check("flags a packageManager URL (Corepack)", cpUrl.status === 1 && /packageManager points Corepack at a URL or file/.test(cpUrl.stdout));
 const cpJson = JSON.parse(run(path.join(tmp, "corepack-url"), ["--json"]).stdout);
 check("--json reports the packageManager URL", cpJson.length === 1 && cpJson[0].file === "package.json" && cpJson[0].rule.includes("packageManager"));
 check("flags a file: packageManager", run(path.join(tmp, "corepack-file")).status === 1);

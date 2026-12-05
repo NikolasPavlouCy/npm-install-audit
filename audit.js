@@ -114,7 +114,7 @@ function checkPackage(file) {
   }
 
   if (typeof pkg.packageManager === "string" && /https?:\/\/|file:/i.test(pkg.packageManager)) {
-    flag(file, "packageManager makes Corepack fetch and run this package manager: " + pkg.packageManager.replace(/\/\/[^@\/]*@/, "//"));
+    flag(file, "packageManager points Corepack at a URL or file (Corepack runs it when COREPACK_ENABLE_UNSAFE_CUSTOM_URLS=1): " + pkg.packageManager.replace(/\/\/[^@\/]*@/, "//"));
   }
 
   const checkSpec = (name, spec) => {
